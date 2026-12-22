@@ -312,7 +312,62 @@ code {
 
 /* ---------- 论文条目 ---------- */
 
-.pub-count { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+.pub-count { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+
+.pub-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.pub-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 11px;
+  background: #F6F5F2;
+  border: 1px solid var(--line);
+}
+
+.sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-soft);
+  font-family: inherit;
+  font-size: 0.9em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .15s, color .15s, box-shadow .15s;
+}
+.sort-btn .cn {
+  font-size: 0.85em;
+  margin-left: 2px;
+}
+.sort-btn:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, .6);
+}
+.sort-btn.active {
+  background: #fff;
+  color: var(--blue-deep);
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(55, 53, 47, .09);
+}
+.sort-btn.active .cn {
+  color: var(--blue-deep);
+  opacity: .8;
+}
+
+.pub-view-hidden { display: none; }
 
 .pub-list { list-style: none; padding: 0; margin: 0; counter-reset: pub; }
 .pub-item {
@@ -560,6 +615,8 @@ img[src*="cat.svg"]        { animation: sway 6s ease-in-out infinite; }
   .hero-photo .doodle-badge { right: -14px; bottom: -16px; width: 44px; }
   .doodle-float { display: none; }
   .timeline li { flex-direction: column; gap: 0; }
+  .pub-sort { width: 100%; }
+  .sort-btn { flex: 1; justify-content: center; padding: 7px 10px; font-size: 0.86em; }
   .pub-item { padding-left: 14px; }
   .pub-item::before { display: none; }
 }

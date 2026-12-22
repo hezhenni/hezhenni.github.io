@@ -38,13 +38,22 @@
 
   <!-- 数量概览 -->
   <div class="pub-count">
-    <span class="chip blue">📖 Journal Articles × 6</span>
-    <span class="chip pink">🎤 Conference Papers × 8</span>
-    <span class="chip green">📗 Book Chapters × 3</span>
-    <span class="chip yellow">🇨🇳 中文发表 × 5</span>
-    <span class="chip">⏳ 待发表 × 4</span>
+    <a class="chip blue" href="#journals" data-jump-type="journals">📖 Journal Articles × 6</a>
+    <a class="chip pink" href="#conferences" data-jump-type="conferences">🎤 Conference Papers × 8</a>
+    <a class="chip green" href="#chapters" data-jump-type="chapters">📗 Book Chapters × 3</a>
+    <a class="chip yellow" href="#chinese" data-jump-type="chinese">🇨🇳 中文发表 × 5</a>
+    <span class="chip">⏳ 待发表 × 3</span>
   </div>
 
+  <!-- 排序切换 -->
+  <div class="pub-toolbar">
+    <div class="pub-sort" role="group" aria-label="论文排序方式">
+      <button class="sort-btn active" type="button" data-pub-sort="type" aria-pressed="true">📂 Sort by Type <span class="cn">按类型</span></button>
+      <button class="sort-btn" type="button" data-pub-sort="author" aria-pressed="false">✍️ Sort by Author <span class="cn">按作者顺位</span></button>
+    </div>
+  </div>
+
+  <div id="pubByType">
   <!-- ============ 期刊论文 ============ -->
   <section class="section" id="journals">
     <h2 class="section-title"><img src="images/doodles/book.svg" alt="">Journal Articles <span class="cn">期刊论文</span></h2>
@@ -174,6 +183,10 @@
       </li>
     </ol>
   </section>
+  </div>
+
+  <!-- 按作者顺位视图（由脚本自动从上方列表生成，避免重复维护） -->
+  <div id="pubByAuthor" class="pub-view-hidden" aria-live="polite"></div>
 
 </main>
 
